@@ -21,15 +21,15 @@ const ControlButton: React.FC<{
     <button
       onClick={onClick}
       className={`
-        relative overflow-hidden group transition-all duration-100 ease-out
+        relative overflow-hidden group transition-all duration-75 ease-out
         ${size === 'lg' ? 'w-14 h-14' : 'w-10 h-10'}
         rounded-full 
         ${colorClass}
         border-b-4 border-r-4 border-gray-600
-        active:border-b-0 active:border-r-0 active:border-t-2 active:border-l-2 active:translate-y-1 active:translate-x-1
+        active:border-b-0 active:border-r-0 active:border-t-2 active:border-l-2 active:translate-y-1 active:translate-x-1 active:scale-95
         shadow-xl
         flex items-center justify-center
-        ${active ? 'translate-y-1 translate-x-1 border-t-2 border-l-2 border-gray-600 brightness-90' : ''}
+        ${active ? 'translate-y-1 translate-x-1 border-t-2 border-l-2 border-b-0 border-r-0 border-gray-600 brightness-90 shadow-inner' : ''}
       `}
     >
        {/* Metallic shine */}
@@ -41,7 +41,7 @@ const ControlButton: React.FC<{
 
 const Controls: React.FC<ControlsProps> = ({ playerState, onPlay, onPause, onStop, onNext, onPrev }) => {
   return (
-    <div className="flex items-center justify-center gap-4 py-4 bg-gray-800/20 rounded-xl px-4 border border-gray-600/50 shadow-inner">
+    <div className="flex items-center justify-center gap-4 py-4 bg-gray-800/20 rounded-xl px-4 border border-gray-600/50 shadow-inner backdrop-blur-sm">
       <ControlButton 
         onClick={onPrev} 
         label={<svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M4 4a.5.5 0 0 1 1 0v3.248l6.238-3.635a.5.5 0 0 1 .762.432v7.91a.5.5 0 0 1-.762.432L5 8.752V12a.5.5 0 0 1-1 0V4zm2.5 4l5 2.917v-5.834L6.5 8z"/></svg>} 

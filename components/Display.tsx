@@ -59,10 +59,15 @@ const Display: React.FC<DisplayProps> = ({
           {/* Fake Spectrum Analyzer */}
           <div className="flex items-end gap-[2px] h-8 opacity-80">
              {[...Array(8)].map((_, i) => (
-                <div key={i} className="w-1.5 bg-[#baffde]" style={{ 
-                  height: playerState === PlayerState.PLAYING ? `${Math.random() * 100}%` : '10%',
-                  transition: 'height 0.1s ease'
-                }}></div>
+                <div 
+                  key={i} 
+                  className={`w-1.5 bg-[#baffde] ${playerState === PlayerState.PLAYING ? 'animate-eq' : ''}`} 
+                  style={{ 
+                    height: playerState === PlayerState.PLAYING ? 'auto' : '10%',
+                    animationDuration: `${0.4 + Math.random() * 0.5}s`,
+                    animationDelay: `${Math.random() * 0.5}s`
+                  }}
+                ></div>
              ))}
           </div>
         </div>
